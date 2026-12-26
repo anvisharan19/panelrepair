@@ -47,3 +47,12 @@
 - **Why:** replanning from scratch is an easy opponent. In early simulated events with 200 teams and
   20 judges, gap filling covered as many reviews as repair. Repair did better only in some small
   events with strict expertise and no spare capacity.
+
+## 9. Aim at events with strict expertise
+- **Choice:** the main promise is: "When judges drop out, find the smallest fix, or show why no full fix
+  exists." It is aimed at events where judges may only review topics they know.
+- **Alternatives:** promise better coverage for every event, or fewer changes than replanning.
+- **Why:** the [benchmark](benchmark.md) shows a clear gain only with strict expertise. Without it,
+  simple gap filling is enough, and we say so.
+- **Next:** make strict expertise a setting. For now it is added as conflicts, so a shortage message
+  would wrongly say "conflict" when the real reason is expertise.

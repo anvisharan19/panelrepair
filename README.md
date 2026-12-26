@@ -32,12 +32,25 @@ This runs the style checks and all tests. To run them without Docker, use Python
 install `requirements-dev.txt`, then run `pytest`. Some Windows security settings block OR-Tools,
 which the tests need; Docker avoids that.
 
+## Results
+
+In 720 simulated events where judges may only review topics they know:
+
+| | Simple gap filling | Full replanning | Repair |
+|---|---|---|---|
+| Events with reviews missed that could have been covered | 304 | 0 | 0 |
+| Unaffected reviews moved, average per event | 0 | 30.0 | 1.1 |
+
+When expertise is only a preference, simple gap filling is almost always enough: it fell short in 5
+to 7 of 720 events. See [the benchmark](docs/benchmark.md) for the setup, limits and a mistake we
+corrected.
+
 ## Roadmap
 
 - [x] Project setup, tests and CI
 - [x] Assignment solver, checked against OR-Tools
 - [x] Repair after a dropout, with reasons when it is impossible
-- [ ] Benchmark: simple gap filling, full replanning and repair
+- [x] Benchmark: simple gap filling, full replanning and repair
 - [ ] Database, organizer approval and history
 - [ ] Web page with a before and after view
 - [ ] Live demo
