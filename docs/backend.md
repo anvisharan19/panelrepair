@@ -13,7 +13,7 @@ create event -> propose -> approve -> reviews get completed
 |---|---|
 | `POST /api/events` | Saves teams, judges and conflicts. Returns the organizer key once |
 | `GET /api/events/{id}` | The event and its current plan |
-| `POST /api/events/{id}/proposals` | Proposes the first plan, or a repair when `leaving` names judges |
+| `POST /api/events/{id}/proposals` | Proposes the first plan, or a repair when judges are `leaving` or `coming_back` |
 | `GET /api/events/{id}/proposals` | All proposals, newest first |
 | `POST .../proposals/{id}/approve` or `/reject` | The organizer's decision |
 | `POST /api/events/{id}/reviews/complete` | Locks in a finished review |
@@ -52,7 +52,6 @@ database access could still remove the trigger, and `done_by` is a typed name, n
 ## Limits
 
 - One key per event, with no user accounts. Judges cannot sign in to complete their own reviews.
-- A judge who left cannot be marked as back.
 - Events are limited to 300 teams and 40 judges. There is no rate limit yet, so add one before putting
   this on the internet.
 - Tables are created when the app starts. Changing them later will need a migration tool.

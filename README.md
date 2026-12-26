@@ -3,8 +3,8 @@
 When a hackathon judge drops out, PanelRepair fixes the judging plan while changing as few
 assignments as possible.
 
-**Status: early development.** The solver, repair and API work. There is
-no web page yet.
+**Status: early development.** Everything works on your own computer.
+There is no live demo yet.
 
 ## The problem
 
@@ -20,8 +20,14 @@ Needs Docker.
 docker compose up -d --build --wait
 ```
 
-Then open http://localhost:8200/docs to try the API: create an event, click **Authorize** and paste
-its organizer key, then propose and approve a plan.
+Then open http://localhost:8200 and:
+
+1. Choose **Fill in a sample event**, then **Create event**.
+2. Work out the first plan and approve it.
+3. Tick **Leaving** for Grace and find the smallest fix. Two of Chen's teams move to make room.
+4. Try Hugo instead to see why some dropouts cannot be fully fixed.
+
+The API can be tried at http://localhost:8200/docs.
 
 ## Tests
 
@@ -29,8 +35,8 @@ its organizer key, then propose and approve a plan.
 docker compose run --rm --build tests
 ```
 
-This runs the style checks and all tests against a real PostgreSQL, on a new database that is removed
-afterwards.
+This runs the Python style checks and tests against a real PostgreSQL, on a new database that is
+removed afterwards. The web tests run each time the app image is built, or with `npm test` in `web`.
 
 ## Results
 
@@ -52,11 +58,11 @@ corrected.
 - [x] Repair after a dropout, with reasons when it is impossible
 - [x] Benchmark: simple gap filling, full replanning and repair
 - [x] Database, organizer approval and history
-- [ ] Web page with a before and after view
+- [x] Web page with a before and after view
 - [ ] Live demo
 
-How it works: [the solver](docs/solver.md), [repair](docs/repair.md) and
-[the backend](docs/backend.md). Design choices:
+How it works: [the solver](docs/solver.md), [repair](docs/repair.md),
+[the backend](docs/backend.md) and [the web page](docs/web.md). Design choices:
 [docs/decisions.md](docs/decisions.md).
 
 ## Author

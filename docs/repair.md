@@ -33,7 +33,7 @@ Start from a team that is short:
 This group needs more reviews than its judges can give, and swapping inside it only changes which team
 goes without. In flow terms, it is the **minimum cut**. An organizer sees:
 
-> a, b still need 2 reviews, but only 1 can be given. No room left: x. Any other available judge has a
+> a, b still need 2 reviews, but only 1 can be given. No room left: x. Every other available judge has a
 > conflict or already reviews them.
 
 With strict expertise, the message also names missing expertise as a possible reason.

@@ -79,3 +79,18 @@
 ## 14. Plain SQL
 - **Choice:** SQL through psycopg, without an ORM.
 - **Why:** the locks and transactions are the important part, and SQL shows them directly.
+
+## 15. A returning judge changes nothing by default
+- **Choice:** a judge who comes back becomes available, but gets work only if reviews are missing.
+- **Alternative:** give back their old teams.
+- **Why:** the teams already have new judges. Moving them again is the disruption we want to avoid.
+
+## 16. Ask for updates every 5 seconds
+- **Choice:** the page reloads the event every 5 seconds.
+- **Alternative:** WebSockets.
+- **Why:** plans change rarely, and the server already refuses approvals that are out of date.
+
+## 17. Serve the page from the API
+- **Choice:** one container serves both.
+- **Alternative:** host the page separately.
+- **Why:** one address, one thing to deploy, and no cross-site access rules.
