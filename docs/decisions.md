@@ -21,3 +21,15 @@
 ## 4. Add the database after the solver
 - **Choice:** no PostgreSQL until plans need saving and approving.
 - **Why:** the solver is the riskiest part and can be tested without one.
+
+## 5. Expertise is a preference, not a rule
+- **Choice:** a poor expertise match costs 10. Conflicts of interest and capacity are never broken.
+- **Alternative:** forbid judges from reviewing outside their expertise.
+- **Why:** a review from a non-expert is better than no review. The solver covers as many reviews as
+  possible first, then looks for the cheapest plan.
+
+## 6. Each extra review costs a judge more
+- **Choice:** a judge's reviews cost 0, 1, 2, and so on.
+- **Alternative:** a fixed limit on the gap between the busiest and least busy judge.
+- **Why:** it shares work evenly while staying a flow problem. The 10 for expertise means a mismatch
+  is worth it only when it moves a review to a judge with over 10 fewer reviews.

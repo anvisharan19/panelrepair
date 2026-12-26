@@ -3,8 +3,8 @@
 When a hackathon judge drops out, PanelRepair will fix the judging plan while changing as few
 assignments as possible.
 
-**Status: early development.** Only the project setup works so far. The assignment and repair
-engine is next.
+**Status: early development.** The assignment solver works. Repair after
+a dropout is next.
 
 ## The problem
 
@@ -24,26 +24,26 @@ Then open http://localhost:8200/api/health. API docs are at http://localhost:820
 
 ## Tests
 
-Needs Python 3.10 or newer. Use a virtual environment.
+```
+docker compose run --rm --build tests
+```
 
-```
-pip install -r requirements-dev.txt
-ruff check .
-ruff format --check .
-pytest
-```
+This runs the style checks and all tests. To run them without Docker, use Python 3.10 or newer,
+install `requirements-dev.txt`, then run `pytest`. Some Windows security settings block OR-Tools,
+which the tests need; Docker avoids that.
 
 ## Roadmap
 
 - [x] Project setup, tests and CI
-- [ ] Assignment solver, checked against OR-Tools
+- [x] Assignment solver, checked against OR-Tools
 - [ ] Repair after a dropout, with reasons when it is impossible
 - [ ] Benchmark: simple greedy, full replanning and repair
 - [ ] Database, organizer approval and history
 - [ ] Web page with a before and after view
 - [ ] Live demo
 
-Design choices are in [docs/decisions.md](docs/decisions.md).
+How the solver works: [docs/solver.md](docs/solver.md). Design choices:
+[docs/decisions.md](docs/decisions.md).
 
 ## Author
 
