@@ -51,6 +51,7 @@ CREATE TABLE IF NOT EXISTS proposals (
     status        text NOT NULL DEFAULT 'pending'
                   CHECK (status IN ('pending', 'approved', 'rejected')),
     leaving       text[] NOT NULL,
+    coming_back   text[] NOT NULL,
     changes       jsonb NOT NULL,                 -- added, cancelled, moved, shortages
     created_at    timestamptz NOT NULL DEFAULT now()
 );

@@ -1,12 +1,14 @@
 import os
 from collections.abc import Iterator
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Annotated
 from uuid import UUID
 
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from fastapi.staticfiles import StaticFiles
 from psycopg import Connection
 from psycopg_pool import ConnectionPool
 from pydantic import BaseModel, Field, StringConstraints
@@ -53,6 +55,7 @@ class EventIn(Action):
 
 class ProposalIn(Action):
     leaving: list[Name] = Field(default=[], max_length=MAX_JUDGES)
+    coming_back: list[Name] = Field(default=[], max_length=MAX_JUDGES)
 
 
 class CompletedReview(Action, PairIn):
@@ -135,9 +138,9 @@ def get_event(event_id: EventId, conn: Database) -> dict:
 
 @app.post("/api/events/{event_id}/proposals", status_code=201)
 def propose(event_id: EventId, body: ProposalIn, conn: Database) -> dict:
-    """Propose the first plan, or a repair when judges are leaving."""
+    """Propose the first plan, or a repair when judges leave or come back."""
     try:
-        return store.propose(conn, event_id, set(body.leaving), body.done_by)
+        return store.propose(conn, event_id, set(body.leaving), set(body.coming_back), body.done_by)
     except ValueError as error:
         raise HTTPException(422, str(error)) from error
 
@@ -165,3 +168,9 @@ def complete_review(event_id: EventId, body: CompletedReview, conn: Database) ->
 @app.get("/api/events/{event_id}/history")
 def history(event_id: EventId, conn: Database) -> list[dict]:
     return store.history(conn, event_id)
+
+
+# The built web page. It is only there in the Docker image, so the API also runs without it.
+WEB_PAGE = Path(__file__).parent.parent / "web" / "dist"
+if WEB_PAGE.is_dir():
+    app.mount("/", StaticFiles(directory=WEB_PAGE, html=True))

@@ -165,9 +165,9 @@ def test_separate_causes_are_reported_separately_in_plain_words():
     result = repair(problem, current, unavailable=frozenset({"gone"}))
     assert [str(shortage) for shortage in result.shortages] == [
         "a, b still need 2 reviews, but only 1 can be given. No room left: x. "
-        "Any other available judge has a conflict or already reviews them.",
+        "Every other available judge has a conflict or already reviews them.",
         "c still needs 1 review, but only 0 can be given. "
-        "Any available judge has a conflict or already reviews them.",
+        "Every available judge has a conflict or already reviews them.",
     ]
 
 

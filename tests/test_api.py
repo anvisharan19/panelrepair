@@ -37,8 +37,8 @@ class Event:
     def post(self, path, **body):
         return self.client.post(self.url + path, headers=self.headers, json=body)
 
-    def propose(self, *leaving):
-        response = self.post("/proposals", leaving=leaving)
+    def propose(self, *leaving, coming_back=()):
+        response = self.post("/proposals", leaving=leaving, coming_back=coming_back)
         assert response.status_code == 201, response.text
         return response.json()
 
@@ -87,6 +87,24 @@ def test_judge_who_left_is_not_used_again(event):
     event.approve(event.propose("x"))
     event.approve(event.propose("y"))
     assert {judge for _, judge in event.plan()} == {"z"}
+
+
+def test_judge_can_come_back_and_be_used_again(event):
+    event.approve(event.propose("x"))
+    before = event.plan()
+    proposal = event.propose(coming_back=["x"])
+    assert not proposal["added"] + proposal["cancelled"] + proposal["moved"]
+    event.approve(proposal)
+    assert event.plan() == before
+    assert all(judge["available"] for judge in event.get()["judges"])
+    event.approve(event.propose("z"))
+    assert "x" in {judge for _, judge in event.plan()}
+
+
+def test_only_a_judge_who_left_can_come_back(event):
+    assert event.post("/proposals", coming_back=["x"]).status_code == 422
+    event.approve(event.propose("x"))
+    assert event.post("/proposals", leaving=["x"], coming_back=["x"]).status_code == 422
 
 
 def test_completed_review_survives_its_judge_leaving(event):

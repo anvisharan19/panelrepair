@@ -85,7 +85,9 @@ def get_event(conn: Connection, event_id: UUID) -> dict:
     return event
 
 
-def propose(conn: Connection, event_id: UUID, leaving: set[str], done_by: str) -> dict:
+def propose(
+    conn: Connection, event_id: UUID, leaving: set[str], coming_back: set[str], done_by: str
+) -> dict:
     """Work out a new plan and save it for approval. The current plan does not change.
 
     Without a current plan this gives the first one. The event stays share-locked, so no
@@ -106,7 +108,12 @@ def propose(conn: Connection, event_id: UUID, leaving: set[str], done_by: str) -
         (a["team_id"], a["judge_id"]) for a in event["assignments"] if a["completed"]
     )
     already_left = {j["id"] for j in event["judges"] if not j["available"]}
-    result = repair(problem, Plan(current), completed, frozenset(leaving | already_left))
+    if not coming_back <= already_left:
+        raise ValueError(f"These judges have not left: {sorted(coming_back - already_left)}")
+    if both := leaving & coming_back:
+        raise ValueError(f"Judges cannot leave and come back at once: {sorted(both)}")
+    away = frozenset((already_left | leaving) - coming_back)
+    result = repair(problem, Plan(current), completed, away)
 
     changes = {
         "added": sorted(result.added),
@@ -124,12 +131,19 @@ def propose(conn: Connection, event_id: UUID, leaving: set[str], done_by: str) -
         ],
     }
     proposal_id = conn.execute(
-        "INSERT INTO proposals (event_id, base_version, leaving, changes)"
-        " VALUES (%s, %s, %s, %s) RETURNING id",
-        (event_id, event["plan_version"], sorted(leaving), Jsonb(changes)),
+        "INSERT INTO proposals (event_id, base_version, leaving, coming_back, changes)"
+        " VALUES (%s, %s, %s, %s, %s) RETURNING id",
+        (
+            event_id,
+            event["plan_version"],
+            sorted(leaving),
+            sorted(coming_back),
+            Jsonb(changes),
+        ),
     ).fetchone()[0]
-    _log(conn, event_id, done_by, "proposal made", _summary(proposal_id, leaving, changes))
-    return get_proposal(conn, event_id, proposal_id)
+    proposal = get_proposal(conn, event_id, proposal_id)
+    _log(conn, event_id, done_by, "proposal made", _summary(proposal))
+    return proposal
 
 
 def list_proposals(conn: Connection, event_id: UUID) -> list[dict]:
@@ -167,13 +181,12 @@ def approve(conn: Connection, event_id: UUID, proposal_id: int, done_by: str) ->
             [(event_id, *pair) for pair in proposal["added"]],
         )
     conn.execute(
-        "UPDATE judges SET available = false WHERE event_id = %s AND id = ANY(%s)",
-        (event_id, proposal["leaving"]),
+        "UPDATE judges SET available = id <> ALL(%s) WHERE event_id = %s AND id = ANY(%s)",
+        (proposal["leaving"], event_id, proposal["leaving"] + proposal["coming_back"]),
     )
     conn.execute("UPDATE events SET plan_version = plan_version + 1 WHERE id = %s", (event_id,))
     conn.execute("UPDATE proposals SET status = 'approved' WHERE id = %s", (proposal_id,))
-    details = _summary(proposal_id, proposal["leaving"], proposal)
-    _log(conn, event_id, done_by, "proposal approved", details)
+    _log(conn, event_id, done_by, "proposal approved", _summary(proposal))
     return get_proposal(conn, event_id, proposal_id)
 
 
@@ -218,7 +231,7 @@ def _select_proposals(conn: Connection, where: str, values: tuple) -> list[dict]
     rows = (
         conn.cursor(row_factory=dict_row)
         .execute(
-            "SELECT p.id, p.status, p.leaving, p.changes, p.created_at,"
+            "SELECT p.id, p.status, p.leaving, p.coming_back, p.changes, p.created_at,"
             " p.status = 'pending' AND p.base_version <> e.plan_version AS outdated"
             f" FROM proposals p JOIN events e ON e.id = p.event_id WHERE {where}",
             values,
@@ -240,9 +253,10 @@ def _completed(conn: Connection, event_id: UUID) -> set[Pair]:
     return set(rows.fetchall())
 
 
-def _summary(proposal_id: int, leaving, changes: dict) -> dict:
-    counts = {name: len(changes[name]) for name in ("added", "cancelled", "moved", "shortages")}
-    return {"proposal": proposal_id, "leaving": sorted(leaving), **counts}
+def _summary(proposal: dict) -> dict:
+    counts = {name: len(proposal[name]) for name in ("added", "cancelled", "moved", "shortages")}
+    judges = {name: proposal[name] for name in ("leaving", "coming_back")}
+    return {"proposal": proposal["id"], **judges, **counts}
 
 
 def _log(conn: Connection, event_id: UUID, done_by: str, action: str, details: dict) -> None:

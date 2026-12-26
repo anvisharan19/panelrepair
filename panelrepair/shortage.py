@@ -26,9 +26,9 @@ class Shortage:
         text = f"{_names(self.teams)} still {verb} {self.needed} {reviews}, "
         text += f"but only {self.possible} can be given. "
         if self.full_judges:
-            text += f"No room left: {_names(self.full_judges)}. Any other"
+            text += f"No room left: {_names(self.full_judges)}. Every other"
         else:
-            text += "Any"
+            text += "Every"
         reasons = "has a conflict or already reviews them"
         if self.strict_expertise:
             reasons = "lacks the expertise, has a conflict or already reviews them"
