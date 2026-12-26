@@ -12,7 +12,8 @@ source --> team --> judge --> sink
 | team to judge | 1 | 0 for an expert, otherwise 10 | A judge reviews a team once |
 | judge to sink | 1 for each review the judge can do | 0, 1, 2, ... | Capacity, and evenly shared work |
 
-A conflict of interest has no edge, so it can never be chosen. One unit of flow is one review.
+A conflict of interest has no edge, so it can never be chosen. With strict expertise, neither does a
+judge who does not know the topic. One unit of flow is one review.
 
 ## The algorithm
 

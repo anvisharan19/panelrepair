@@ -54,5 +54,28 @@
 - **Alternatives:** promise better coverage for every event, or fewer changes than replanning.
 - **Why:** the [benchmark](benchmark.md) shows a clear gain only with strict expertise. Without it,
   simple gap filling is enough, and we say so.
-- **Next:** make strict expertise a setting. For now it is added as conflicts, so a shortage message
-  would wrongly say "conflict" when the real reason is expertise.
+
+## 10. Strict expertise is a setting
+- **Choice:** each event chooses strict or preferred expertise.
+- **Alternative:** list every mismatch as a conflict, as the first benchmark did.
+- **Why:** a shortage message should not say "conflict" when the reason is expertise. The benchmark
+  gives the same results either way.
+
+## 11. Propose first, then approve
+- **Choice:** the solver saves a proposal, and only an approval changes the plan.
+- **Why:** the organizer knows things the solver does not. It also gives a clear before and after.
+
+## 12. Lock the event and check its version
+- **Choice:** approvals lock the event row and check that the plan version has not changed.
+- **Alternatives:** only a version check, or the strictest database isolation with retries.
+- **Why:** completed reviews must also wait for approvals, and a lock is the simplest way to order both.
+
+## 13. One key per event instead of accounts
+- **Choice:** creating an event returns a random key. Only its hash is stored.
+- **Alternative:** user accounts with passwords.
+- **Why:** organizers can start at once, and there are no passwords to protect. The cost is that the
+  history shows a typed name, not a checked identity.
+
+## 14. Plain SQL
+- **Choice:** SQL through psycopg, without an ORM.
+- **Why:** the locks and transactions are the important part, and SQL shows them directly.

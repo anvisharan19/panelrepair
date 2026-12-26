@@ -36,6 +36,8 @@ goes without. In flow terms, it is the **minimum cut**. An organizer sees:
 > a, b still need 2 reviews, but only 1 can be given. No room left: x. Any other available judge has a
 > conflict or already reviews them.
 
+With strict expertise, the message also names missing expertise as a possible reason.
+
 ## Questions to be ready for
 
 **Why not solve again from scratch?** It gives a good plan but ignores the current one, so it can move
@@ -52,5 +54,5 @@ alone, with every other team removed, and still cannot cover more.
 
 ## Limits
 
-- Expertise never causes a shortage, because it is a preference. Add conflicts to make it strict.
+- Expertise only causes a shortage when the event is set to strict expertise.
 - Moving a review costs the same whenever it happens, even if the judge is about to start it.

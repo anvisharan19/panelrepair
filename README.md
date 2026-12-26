@@ -3,8 +3,8 @@
 When a hackathon judge drops out, PanelRepair fixes the judging plan while changing as few
 assignments as possible.
 
-**Status: early development.** Assignment and repair work as Python code.
-There is no web page yet.
+**Status: early development.** The solver, repair and API work. There is
+no web page yet.
 
 ## The problem
 
@@ -20,7 +20,8 @@ Needs Docker.
 docker compose up -d --build --wait
 ```
 
-Then open http://localhost:8200/api/health. API docs are at http://localhost:8200/docs.
+Then open http://localhost:8200/docs to try the API: create an event, click **Authorize** and paste
+its organizer key, then propose and approve a plan.
 
 ## Tests
 
@@ -28,9 +29,8 @@ Then open http://localhost:8200/api/health. API docs are at http://localhost:820
 docker compose run --rm --build tests
 ```
 
-This runs the style checks and all tests. To run them without Docker, use Python 3.10 or newer,
-install `requirements-dev.txt`, then run `pytest`. Some Windows security settings block OR-Tools,
-which the tests need; Docker avoids that.
+This runs the style checks and all tests against a real PostgreSQL, on a new database that is removed
+afterwards.
 
 ## Results
 
@@ -51,11 +51,12 @@ corrected.
 - [x] Assignment solver, checked against OR-Tools
 - [x] Repair after a dropout, with reasons when it is impossible
 - [x] Benchmark: simple gap filling, full replanning and repair
-- [ ] Database, organizer approval and history
+- [x] Database, organizer approval and history
 - [ ] Web page with a before and after view
 - [ ] Live demo
 
-How it works: [the solver](docs/solver.md) and [repair](docs/repair.md). Design choices:
+How it works: [the solver](docs/solver.md), [repair](docs/repair.md) and
+[the backend](docs/backend.md). Design choices:
 [docs/decisions.md](docs/decisions.md).
 
 ## Author
