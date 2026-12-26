@@ -1,4 +1,3 @@
-import random
 from collections import Counter
 
 import pytest
@@ -7,23 +6,7 @@ from ortools.graph.python.min_cost_flow import SimpleMinCostFlow
 from panelrepair.greedy import solve_greedy
 from panelrepair.model import Judge, Plan, Problem, Team, plan_cost
 from panelrepair.solver import solve
-
-DOMAINS = ["ai", "web", "iot", "security"]
-
-
-def random_problem(seed: int) -> Problem:
-    """Small cases on purpose: tight capacity and many conflicts, so some are impossible."""
-    rng = random.Random(seed)
-    teams = tuple(Team(f"t{i}", rng.choice(DOMAINS)) for i in range(rng.randint(1, 15)))
-    judges = tuple(
-        Judge(f"j{i}", frozenset(rng.sample(DOMAINS, rng.randint(1, 2))), rng.randint(0, 9))
-        for i in range(rng.randint(1, 8))
-    )
-    conflict_rate = rng.choice([0, 0.1, 0.4])
-    conflicts = frozenset(
-        (team.id, judge.id) for team in teams for judge in judges if rng.random() < conflict_rate
-    )
-    return Problem(teams, judges, conflicts, rng.randint(1, 3))
+from tests.random_cases import random_problem
 
 
 def ortools_answer(problem: Problem) -> tuple[int, int]:

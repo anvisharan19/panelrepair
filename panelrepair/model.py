@@ -7,6 +7,8 @@ from dataclasses import dataclass
 # has 10 fewer. Raise it to favour expertise, lower it to favour equal workloads.
 MISMATCH_COST = 10
 
+Pair = tuple[str, str]  # (team id, judge id)
+
 
 @dataclass(frozen=True)
 class Team:
@@ -25,7 +27,7 @@ class Judge:
 class Problem:
     teams: tuple[Team, ...]
     judges: tuple[Judge, ...]
-    conflicts: frozenset[tuple[str, str]] = frozenset()  # (team id, judge id)
+    conflicts: frozenset[Pair] = frozenset()
     reviews_per_team: int = 3
 
     def __post_init__(self) -> None:
@@ -49,7 +51,7 @@ class Problem:
 
 @dataclass(frozen=True)
 class Plan:
-    assignments: frozenset[tuple[str, str]]  # (team id, judge id)
+    assignments: frozenset[Pair]
 
     def missing_reviews(self, problem: Problem) -> dict[str, int]:
         """Teams that are short of reviews, and by how many."""
