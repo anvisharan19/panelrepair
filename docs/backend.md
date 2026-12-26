@@ -52,6 +52,6 @@ database access could still remove the trigger, and `done_by` is a typed name, n
 ## Limits
 
 - One key per event, with no user accounts. Judges cannot sign in to complete their own reviews.
-- Events are limited to 300 teams and 40 judges. There is no rate limit yet, so add one before putting
-  this on the internet.
+- Events are limited to 300 teams and 40 judges. The limits for a public site are in
+  [Putting it online](deploy.md).
 - Tables are created when the app starts. Changing them later will need a migration tool.

@@ -94,3 +94,8 @@
 - **Choice:** one container serves both.
 - **Alternative:** host the page separately.
 - **Why:** one address, one thing to deploy, and no cross-site access rules.
+
+## 18. Limits for the whole site, not per visitor
+- **Choice:** cap new events per hour, plans per event, and plans worked out at once.
+- **Alternative:** limit each visitor by address.
+- **Why:** behind a proxy an address can be faked, and these limits do not store who visited.
