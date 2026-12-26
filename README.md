@@ -12,6 +12,9 @@ rework the plan by hand while teams are waiting.
 PanelRepair is for the organizers of events like that. It keeps every finished review, moves as few
 others as possible, and changes nothing until an organizer approves.
 
+**[Try the live demo](https://panelrepair.onrender.com)** with the sample event. It runs on a free plan, so the
+first visit can take about a minute to wake it up. Use made-up names only.
+
 ![Grace leaves, two of Chen's teams move to make room for hers, and a second dropout turns out to be impossible to fix fully](docs/demo.gif)
 
 ## Features

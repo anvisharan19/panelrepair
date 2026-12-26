@@ -3,7 +3,8 @@
 The app is one container and needs a PostgreSQL database. Any host that runs Docker works. This guide
 uses two free plans: Render for the app and Neon for the database. Check their current limits first.
 
-1. **Database:** create a Neon project and copy its **direct** connection string, not the pooled one.
+1. **Database:** create a Neon project in **Oregon**, the same region as the app. Choose **Connect**, turn
+   **Connection pooling** off and copy the connection string.
 2. **App:** in Render, choose **New > Blueprint** and pick this repository. It reads
    [render.yaml](../render.yaml).
 3. When asked for `DATABASE_URL`, paste the connection string. Never put it in a file in this repository.
