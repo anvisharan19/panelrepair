@@ -10,6 +10,7 @@ COPY requirements-dev.txt .
 RUN pip install --no-cache-dir -r requirements-dev.txt
 COPY pyproject.toml .
 COPY panelrepair ./panelrepair
+COPY benchmark ./benchmark
 COPY tests ./tests
 CMD ["sh", "-c", "ruff check . && ruff format --check . && pytest"]
 

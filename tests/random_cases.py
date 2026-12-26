@@ -1,6 +1,7 @@
 import random
 
 from panelrepair.model import Judge, Problem, Team
+from panelrepair.solver import solve
 
 DOMAINS = ["ai", "web", "iot", "security"]
 
@@ -39,3 +40,14 @@ def tight_problem(seed: int) -> Problem:
         (team.id, judge.id) for team in teams for judge in judges if rng.random() < conflict_rate
     )
     return Problem(teams, judges, conflicts, reviews)
+
+
+def random_dropout(seed: int):
+    """A solved event, with some reviews done and up to three judges gone."""
+    problem = tight_problem(seed) if seed % 2 else random_problem(seed)
+    rng = random.Random(seed)
+    current = solve(problem)
+    done_rate = rng.choice([0, 0.3, 0.7])
+    completed = frozenset(p for p in sorted(current.assignments) if rng.random() < done_rate)
+    leaving = rng.sample(problem.judges, rng.randint(0, min(3, len(problem.judges))))
+    return problem, current, completed, frozenset(judge.id for judge in leaving)

@@ -1,4 +1,3 @@
-import random
 from collections import Counter
 
 import pytest
@@ -6,23 +5,11 @@ from ortools.graph.python.min_cost_flow import SimpleMinCostFlow
 
 from panelrepair.model import Judge, Plan, Problem, Team, plan_cost
 from panelrepair.repair import repair
-from panelrepair.solver import solve
-from tests.random_cases import random_problem, tight_problem
+from tests.random_cases import random_dropout
 
 SEEDS = range(500)
 AI = frozenset({"ai"})
 BIG = 100_000  # far above any expertise and workload total in these small cases
-
-
-def random_dropout(seed: int):
-    """A solved event, with some reviews done and up to three judges gone."""
-    problem = tight_problem(seed) if seed % 2 else random_problem(seed)
-    rng = random.Random(seed)
-    current = solve(problem)
-    done_rate = rng.choice([0, 0.3, 0.7])
-    completed = frozenset(p for p in sorted(current.assignments) if rng.random() < done_rate)
-    leaving = rng.sample(problem.judges, rng.randint(0, min(3, len(problem.judges))))
-    return problem, current, completed, frozenset(judge.id for judge in leaving)
 
 
 def ortools_answer(problem, current, completed, unavailable, only_teams=None):

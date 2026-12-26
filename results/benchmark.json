@@ -1,0 +1,1418 @@
+{
+  "median_ms_for_200_teams": {
+    "gap filling": 1,
+    "gap filling, hardest first": 5,
+    "full re-solve": 183,
+    "repair": 217
+  },
+  "scenarios": [
+    {
+      "teams": 60,
+      "judges": 10,
+      "leaving": 1,
+      "spare": 0,
+      "strict": false,
+      "conflict_rate": 0.05,
+      "events": 100,
+      "impossible_events": 0,
+      "methods": {
+        "gap filling": {
+          "events_with_avoidable_misses": 6,
+          "avoidable_misses": 7,
+          "events_short": 6,
+          "mean_moved": 0,
+          "mean_poor_matches": 10.21,
+          "mean_busiest_minus_least_busy": 2.54
+        },
+        "gap filling, hardest first": {
+          "events_with_avoidable_misses": 5,
+          "avoidable_misses": 5,
+          "events_short": 5,
+          "mean_moved": 0,
+          "mean_poor_matches": 10.3,
+          "mean_busiest_minus_least_busy": 2.51
+        },
+        "full re-solve": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 13.35,
+          "mean_poor_matches": 8.86,
+          "mean_busiest_minus_least_busy": 2.77
+        },
+        "repair": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 0.05,
+          "mean_poor_matches": 10.25,
+          "mean_busiest_minus_least_busy": 2.43
+        }
+      }
+    },
+    {
+      "teams": 60,
+      "judges": 10,
+      "leaving": 1,
+      "spare": 0,
+      "strict": true,
+      "conflict_rate": 0.05,
+      "events": 100,
+      "impossible_events": 97,
+      "methods": {
+        "gap filling": {
+          "events_with_avoidable_misses": 81,
+          "avoidable_misses": 190,
+          "events_short": 100,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 6.04
+        },
+        "gap filling, hardest first": {
+          "events_with_avoidable_misses": 81,
+          "avoidable_misses": 190,
+          "events_short": 100,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 6.04
+        },
+        "full re-solve": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 97,
+          "mean_moved": 12.81,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 5.97
+        },
+        "repair": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 97,
+          "mean_moved": 2.36,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 6.04
+        }
+      }
+    },
+    {
+      "teams": 60,
+      "judges": 10,
+      "leaving": 1,
+      "spare": 0.05,
+      "strict": false,
+      "conflict_rate": 0.05,
+      "events": 100,
+      "impossible_events": 0,
+      "methods": {
+        "gap filling": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 0,
+          "mean_poor_matches": 7.95,
+          "mean_busiest_minus_least_busy": 4.5
+        },
+        "gap filling, hardest first": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 0,
+          "mean_poor_matches": 7.96,
+          "mean_busiest_minus_least_busy": 4.5
+        },
+        "full re-solve": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 11.98,
+          "mean_poor_matches": 6.34,
+          "mean_busiest_minus_least_busy": 4.94
+        },
+        "repair": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 0,
+          "mean_poor_matches": 7.95,
+          "mean_busiest_minus_least_busy": 4.48
+        }
+      }
+    },
+    {
+      "teams": 60,
+      "judges": 10,
+      "leaving": 1,
+      "spare": 0.05,
+      "strict": true,
+      "conflict_rate": 0.05,
+      "events": 100,
+      "impossible_events": 93,
+      "methods": {
+        "gap filling": {
+          "events_with_avoidable_misses": 82,
+          "avoidable_misses": 212,
+          "events_short": 100,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 8.02
+        },
+        "gap filling, hardest first": {
+          "events_with_avoidable_misses": 82,
+          "avoidable_misses": 212,
+          "events_short": 100,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 8.02
+        },
+        "full re-solve": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 93,
+          "mean_moved": 11.56,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 7.83
+        },
+        "repair": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 93,
+          "mean_moved": 2.46,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 8.02
+        }
+      }
+    },
+    {
+      "teams": 60,
+      "judges": 10,
+      "leaving": 1,
+      "spare": 0.15,
+      "strict": false,
+      "conflict_rate": 0.05,
+      "events": 100,
+      "impossible_events": 0,
+      "methods": {
+        "gap filling": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 0,
+          "mean_poor_matches": 4.65,
+          "mean_busiest_minus_least_busy": 7.53
+        },
+        "gap filling, hardest first": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 0,
+          "mean_poor_matches": 4.64,
+          "mean_busiest_minus_least_busy": 7.54
+        },
+        "full re-solve": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 9.87,
+          "mean_poor_matches": 3.38,
+          "mean_busiest_minus_least_busy": 7.1
+        },
+        "repair": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 0,
+          "mean_poor_matches": 4.64,
+          "mean_busiest_minus_least_busy": 7.51
+        }
+      }
+    },
+    {
+      "teams": 60,
+      "judges": 10,
+      "leaving": 1,
+      "spare": 0.15,
+      "strict": true,
+      "conflict_rate": 0.05,
+      "events": 100,
+      "impossible_events": 82,
+      "methods": {
+        "gap filling": {
+          "events_with_avoidable_misses": 45,
+          "avoidable_misses": 101,
+          "events_short": 90,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 9.48
+        },
+        "gap filling, hardest first": {
+          "events_with_avoidable_misses": 45,
+          "avoidable_misses": 101,
+          "events_short": 90,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 9.48
+        },
+        "full re-solve": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 82,
+          "mean_moved": 9.48,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 8.4
+        },
+        "repair": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 82,
+          "mean_moved": 1.05,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 9.48
+        }
+      }
+    },
+    {
+      "teams": 60,
+      "judges": 10,
+      "leaving": 3,
+      "spare": 0,
+      "strict": false,
+      "conflict_rate": 0.05,
+      "events": 100,
+      "impossible_events": 0,
+      "methods": {
+        "gap filling": {
+          "events_with_avoidable_misses": 1,
+          "avoidable_misses": 1,
+          "events_short": 1,
+          "mean_moved": 0,
+          "mean_poor_matches": 18.28,
+          "mean_busiest_minus_least_busy": 5.49
+        },
+        "gap filling, hardest first": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 0,
+          "mean_poor_matches": 18.39,
+          "mean_busiest_minus_least_busy": 5.62
+        },
+        "full re-solve": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 5.64,
+          "mean_poor_matches": 17.32,
+          "mean_busiest_minus_least_busy": 4.97
+        },
+        "repair": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 0,
+          "mean_poor_matches": 18.21,
+          "mean_busiest_minus_least_busy": 5.16
+        }
+      }
+    },
+    {
+      "teams": 60,
+      "judges": 10,
+      "leaving": 3,
+      "spare": 0,
+      "strict": true,
+      "conflict_rate": 0.05,
+      "events": 100,
+      "impossible_events": 100,
+      "methods": {
+        "gap filling": {
+          "events_with_avoidable_misses": 38,
+          "avoidable_misses": 68,
+          "events_short": 100,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 11.88
+        },
+        "gap filling, hardest first": {
+          "events_with_avoidable_misses": 38,
+          "avoidable_misses": 68,
+          "events_short": 100,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 11.88
+        },
+        "full re-solve": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 100,
+          "mean_moved": 5.27,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 11.27
+        },
+        "repair": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 100,
+          "mean_moved": 0.7,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 11.88
+        }
+      }
+    },
+    {
+      "teams": 60,
+      "judges": 10,
+      "leaving": 3,
+      "spare": 0.05,
+      "strict": false,
+      "conflict_rate": 0.05,
+      "events": 100,
+      "impossible_events": 0,
+      "methods": {
+        "gap filling": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 0,
+          "mean_poor_matches": 18.6,
+          "mean_busiest_minus_least_busy": 6.05
+        },
+        "gap filling, hardest first": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 0,
+          "mean_poor_matches": 18.71,
+          "mean_busiest_minus_least_busy": 6.33
+        },
+        "full re-solve": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 4.85,
+          "mean_poor_matches": 17.77,
+          "mean_busiest_minus_least_busy": 5.45
+        },
+        "repair": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 0,
+          "mean_poor_matches": 18.52,
+          "mean_busiest_minus_least_busy": 5.77
+        }
+      }
+    },
+    {
+      "teams": 60,
+      "judges": 10,
+      "leaving": 3,
+      "spare": 0.05,
+      "strict": true,
+      "conflict_rate": 0.05,
+      "events": 100,
+      "impossible_events": 100,
+      "methods": {
+        "gap filling": {
+          "events_with_avoidable_misses": 37,
+          "avoidable_misses": 68,
+          "events_short": 100,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 12.81
+        },
+        "gap filling, hardest first": {
+          "events_with_avoidable_misses": 37,
+          "avoidable_misses": 68,
+          "events_short": 100,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 12.81
+        },
+        "full re-solve": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 100,
+          "mean_moved": 5.19,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 11.88
+        },
+        "repair": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 100,
+          "mean_moved": 0.71,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 12.81
+        }
+      }
+    },
+    {
+      "teams": 60,
+      "judges": 10,
+      "leaving": 3,
+      "spare": 0.15,
+      "strict": false,
+      "conflict_rate": 0.05,
+      "events": 100,
+      "impossible_events": 0,
+      "methods": {
+        "gap filling": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 0,
+          "mean_poor_matches": 16.06,
+          "mean_busiest_minus_least_busy": 7.33
+        },
+        "gap filling, hardest first": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 0,
+          "mean_poor_matches": 15.99,
+          "mean_busiest_minus_least_busy": 7.71
+        },
+        "full re-solve": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 4.82,
+          "mean_poor_matches": 15.61,
+          "mean_busiest_minus_least_busy": 6.07
+        },
+        "repair": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 0,
+          "mean_poor_matches": 15.98,
+          "mean_busiest_minus_least_busy": 6.94
+        }
+      }
+    },
+    {
+      "teams": 60,
+      "judges": 10,
+      "leaving": 3,
+      "spare": 0.15,
+      "strict": true,
+      "conflict_rate": 0.05,
+      "events": 100,
+      "impossible_events": 100,
+      "methods": {
+        "gap filling": {
+          "events_with_avoidable_misses": 10,
+          "avoidable_misses": 16,
+          "events_short": 100,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 13.28
+        },
+        "gap filling, hardest first": {
+          "events_with_avoidable_misses": 10,
+          "avoidable_misses": 16,
+          "events_short": 100,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 13.28
+        },
+        "full re-solve": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 100,
+          "mean_moved": 4.12,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 12.1
+        },
+        "repair": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 100,
+          "mean_moved": 0.16,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 13.28
+        }
+      }
+    },
+    {
+      "teams": 200,
+      "judges": 20,
+      "leaving": 2,
+      "spare": 0,
+      "strict": false,
+      "conflict_rate": 0.05,
+      "events": 20,
+      "impossible_events": 0,
+      "methods": {
+        "gap filling": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 0,
+          "mean_poor_matches": 0.75,
+          "mean_busiest_minus_least_busy": 3.6
+        },
+        "gap filling, hardest first": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 0,
+          "mean_poor_matches": 0.7,
+          "mean_busiest_minus_least_busy": 3.35
+        },
+        "full re-solve": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 166.9,
+          "mean_poor_matches": 0.1,
+          "mean_busiest_minus_least_busy": 0.95
+        },
+        "repair": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 0,
+          "mean_poor_matches": 0.6,
+          "mean_busiest_minus_least_busy": 3
+        }
+      }
+    },
+    {
+      "teams": 200,
+      "judges": 20,
+      "leaving": 2,
+      "spare": 0,
+      "strict": true,
+      "conflict_rate": 0.05,
+      "events": 20,
+      "impossible_events": 1,
+      "methods": {
+        "gap filling": {
+          "events_with_avoidable_misses": 3,
+          "avoidable_misses": 12,
+          "events_short": 4,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 3.75
+        },
+        "gap filling, hardest first": {
+          "events_with_avoidable_misses": 3,
+          "avoidable_misses": 12,
+          "events_short": 4,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 3.65
+        },
+        "full re-solve": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 1,
+          "mean_moved": 169.25,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 1.35
+        },
+        "repair": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 1,
+          "mean_moved": 0.6,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 3.3
+        }
+      }
+    },
+    {
+      "teams": 200,
+      "judges": 20,
+      "leaving": 2,
+      "spare": 0.05,
+      "strict": false,
+      "conflict_rate": 0.05,
+      "events": 20,
+      "impossible_events": 0,
+      "methods": {
+        "gap filling": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 0,
+          "mean_poor_matches": 1.2,
+          "mean_busiest_minus_least_busy": 3.7
+        },
+        "gap filling, hardest first": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 0,
+          "mean_poor_matches": 1.2,
+          "mean_busiest_minus_least_busy": 3.6
+        },
+        "full re-solve": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 165.6,
+          "mean_poor_matches": 1.2,
+          "mean_busiest_minus_least_busy": 1.35
+        },
+        "repair": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 0,
+          "mean_poor_matches": 1.2,
+          "mean_busiest_minus_least_busy": 3.3
+        }
+      }
+    },
+    {
+      "teams": 200,
+      "judges": 20,
+      "leaving": 2,
+      "spare": 0.05,
+      "strict": true,
+      "conflict_rate": 0.05,
+      "events": 20,
+      "impossible_events": 2,
+      "methods": {
+        "gap filling": {
+          "events_with_avoidable_misses": 2,
+          "avoidable_misses": 11,
+          "events_short": 3,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 3.55
+        },
+        "gap filling, hardest first": {
+          "events_with_avoidable_misses": 2,
+          "avoidable_misses": 11,
+          "events_short": 3,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 3.6
+        },
+        "full re-solve": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 2,
+          "mean_moved": 163.65,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 1.7
+        },
+        "repair": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 2,
+          "mean_moved": 0.55,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 3.15
+        }
+      }
+    },
+    {
+      "teams": 200,
+      "judges": 20,
+      "leaving": 2,
+      "spare": 0.15,
+      "strict": false,
+      "conflict_rate": 0.05,
+      "events": 20,
+      "impossible_events": 0,
+      "methods": {
+        "gap filling": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 4.2
+        },
+        "gap filling, hardest first": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 4.15
+        },
+        "full re-solve": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 166.95,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 1.2
+        },
+        "repair": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 3.95
+        }
+      }
+    },
+    {
+      "teams": 200,
+      "judges": 20,
+      "leaving": 2,
+      "spare": 0.15,
+      "strict": true,
+      "conflict_rate": 0.05,
+      "events": 20,
+      "impossible_events": 0,
+      "methods": {
+        "gap filling": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 4.05
+        },
+        "gap filling, hardest first": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 4.05
+        },
+        "full re-solve": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 168.45,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 1.1
+        },
+        "repair": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 3.9
+        }
+      }
+    },
+    {
+      "teams": 200,
+      "judges": 20,
+      "leaving": 6,
+      "spare": 0,
+      "strict": false,
+      "conflict_rate": 0.05,
+      "events": 20,
+      "impossible_events": 0,
+      "methods": {
+        "gap filling": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 0,
+          "mean_poor_matches": 1.85,
+          "mean_busiest_minus_least_busy": 7.25
+        },
+        "gap filling, hardest first": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 0,
+          "mean_poor_matches": 1.8,
+          "mean_busiest_minus_least_busy": 7.2
+        },
+        "full re-solve": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 103.7,
+          "mean_poor_matches": 0.55,
+          "mean_busiest_minus_least_busy": 2.4
+        },
+        "repair": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 0,
+          "mean_poor_matches": 1.55,
+          "mean_busiest_minus_least_busy": 5.45
+        }
+      }
+    },
+    {
+      "teams": 200,
+      "judges": 20,
+      "leaving": 6,
+      "spare": 0,
+      "strict": true,
+      "conflict_rate": 0.05,
+      "events": 20,
+      "impossible_events": 6,
+      "methods": {
+        "gap filling": {
+          "events_with_avoidable_misses": 2,
+          "avoidable_misses": 9,
+          "events_short": 7,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 6.45
+        },
+        "gap filling, hardest first": {
+          "events_with_avoidable_misses": 2,
+          "avoidable_misses": 7,
+          "events_short": 7,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 6.15
+        },
+        "full re-solve": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 6,
+          "mean_moved": 113.55,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 2.1
+        },
+        "repair": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 6,
+          "mean_moved": 0.35,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 4.5
+        }
+      }
+    },
+    {
+      "teams": 200,
+      "judges": 20,
+      "leaving": 6,
+      "spare": 0.05,
+      "strict": false,
+      "conflict_rate": 0.05,
+      "events": 20,
+      "impossible_events": 0,
+      "methods": {
+        "gap filling": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 0,
+          "mean_poor_matches": 3.55,
+          "mean_busiest_minus_least_busy": 7
+        },
+        "gap filling, hardest first": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 0,
+          "mean_poor_matches": 3.4,
+          "mean_busiest_minus_least_busy": 6.85
+        },
+        "full re-solve": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 107.75,
+          "mean_poor_matches": 2.15,
+          "mean_busiest_minus_least_busy": 2.9
+        },
+        "repair": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 0,
+          "mean_poor_matches": 3.2,
+          "mean_busiest_minus_least_busy": 5
+        }
+      }
+    },
+    {
+      "teams": 200,
+      "judges": 20,
+      "leaving": 6,
+      "spare": 0.05,
+      "strict": true,
+      "conflict_rate": 0.05,
+      "events": 20,
+      "impossible_events": 2,
+      "methods": {
+        "gap filling": {
+          "events_with_avoidable_misses": 4,
+          "avoidable_misses": 29,
+          "events_short": 5,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 6.95
+        },
+        "gap filling, hardest first": {
+          "events_with_avoidable_misses": 4,
+          "avoidable_misses": 29,
+          "events_short": 5,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 6.75
+        },
+        "full re-solve": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 2,
+          "mean_moved": 109.25,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 2.8
+        },
+        "repair": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 2,
+          "mean_moved": 1.45,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 4.85
+        }
+      }
+    },
+    {
+      "teams": 200,
+      "judges": 20,
+      "leaving": 6,
+      "spare": 0.15,
+      "strict": false,
+      "conflict_rate": 0.05,
+      "events": 20,
+      "impossible_events": 0,
+      "methods": {
+        "gap filling": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 0,
+          "mean_poor_matches": 2.3,
+          "mean_busiest_minus_least_busy": 6.85
+        },
+        "gap filling, hardest first": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 0,
+          "mean_poor_matches": 1.95,
+          "mean_busiest_minus_least_busy": 6.35
+        },
+        "full re-solve": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 107.75,
+          "mean_poor_matches": 0.95,
+          "mean_busiest_minus_least_busy": 3
+        },
+        "repair": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 0,
+          "mean_poor_matches": 1.7,
+          "mean_busiest_minus_least_busy": 5.35
+        }
+      }
+    },
+    {
+      "teams": 200,
+      "judges": 20,
+      "leaving": 6,
+      "spare": 0.15,
+      "strict": true,
+      "conflict_rate": 0.05,
+      "events": 20,
+      "impossible_events": 5,
+      "methods": {
+        "gap filling": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 5,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 7.15
+        },
+        "gap filling, hardest first": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 5,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 6.9
+        },
+        "full re-solve": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 5,
+          "mean_moved": 112.7,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 2.5
+        },
+        "repair": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 5,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 5.2
+        }
+      }
+    },
+    {
+      "teams": 60,
+      "judges": 10,
+      "leaving": 1,
+      "spare": 0.05,
+      "strict": true,
+      "conflict_rate": 0.02,
+      "events": 100,
+      "impossible_events": 70,
+      "methods": {
+        "gap filling": {
+          "events_with_avoidable_misses": 89,
+          "avoidable_misses": 278,
+          "events_short": 97,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 7.67
+        },
+        "gap filling, hardest first": {
+          "events_with_avoidable_misses": 89,
+          "avoidable_misses": 278,
+          "events_short": 97,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 7.67
+        },
+        "full re-solve": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 70,
+          "mean_moved": 13.57,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 7.46
+        },
+        "repair": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 70,
+          "mean_moved": 3.21,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 7.67
+        }
+      }
+    },
+    {
+      "teams": 60,
+      "judges": 10,
+      "leaving": 1,
+      "spare": 0.05,
+      "strict": true,
+      "conflict_rate": 0,
+      "events": 100,
+      "impossible_events": 45,
+      "methods": {
+        "gap filling": {
+          "events_with_avoidable_misses": 92,
+          "avoidable_misses": 256,
+          "events_short": 95,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 7.29
+        },
+        "gap filling, hardest first": {
+          "events_with_avoidable_misses": 92,
+          "avoidable_misses": 256,
+          "events_short": 95,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 7.29
+        },
+        "full re-solve": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 45,
+          "mean_moved": 15.06,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 7.02
+        },
+        "repair": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 45,
+          "mean_moved": 2.77,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 7.29
+        }
+      }
+    },
+    {
+      "teams": 60,
+      "judges": 10,
+      "leaving": 3,
+      "spare": 0.05,
+      "strict": true,
+      "conflict_rate": 0.02,
+      "events": 100,
+      "impossible_events": 99,
+      "methods": {
+        "gap filling": {
+          "events_with_avoidable_misses": 40,
+          "avoidable_misses": 80,
+          "events_short": 100,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 12.84
+        },
+        "gap filling, hardest first": {
+          "events_with_avoidable_misses": 40,
+          "avoidable_misses": 80,
+          "events_short": 100,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 12.84
+        },
+        "full re-solve": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 99,
+          "mean_moved": 5.3,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 12.09
+        },
+        "repair": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 99,
+          "mean_moved": 0.83,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 12.84
+        }
+      }
+    },
+    {
+      "teams": 60,
+      "judges": 10,
+      "leaving": 3,
+      "spare": 0.05,
+      "strict": true,
+      "conflict_rate": 0,
+      "events": 100,
+      "impossible_events": 100,
+      "methods": {
+        "gap filling": {
+          "events_with_avoidable_misses": 38,
+          "avoidable_misses": 92,
+          "events_short": 100,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 12.46
+        },
+        "gap filling, hardest first": {
+          "events_with_avoidable_misses": 38,
+          "avoidable_misses": 92,
+          "events_short": 100,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 12.46
+        },
+        "full re-solve": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 100,
+          "mean_moved": 6.21,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 11.56
+        },
+        "repair": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 100,
+          "mean_moved": 0.94,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 12.46
+        }
+      }
+    },
+    {
+      "teams": 200,
+      "judges": 20,
+      "leaving": 2,
+      "spare": 0.05,
+      "strict": true,
+      "conflict_rate": 0.02,
+      "events": 20,
+      "impossible_events": 2,
+      "methods": {
+        "gap filling": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 2,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 3.65
+        },
+        "gap filling, hardest first": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 2,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 3.8
+        },
+        "full re-solve": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 2,
+          "mean_moved": 172.4,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 1.75
+        },
+        "repair": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 2,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 3.45
+        }
+      }
+    },
+    {
+      "teams": 200,
+      "judges": 20,
+      "leaving": 2,
+      "spare": 0.05,
+      "strict": true,
+      "conflict_rate": 0,
+      "events": 20,
+      "impossible_events": 2,
+      "methods": {
+        "gap filling": {
+          "events_with_avoidable_misses": 5,
+          "avoidable_misses": 13,
+          "events_short": 6,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 4
+        },
+        "gap filling, hardest first": {
+          "events_with_avoidable_misses": 5,
+          "avoidable_misses": 11,
+          "events_short": 6,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 4.1
+        },
+        "full re-solve": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 2,
+          "mean_moved": 179.05,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 1.5
+        },
+        "repair": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 2,
+          "mean_moved": 0.55,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 3.7
+        }
+      }
+    },
+    {
+      "teams": 200,
+      "judges": 20,
+      "leaving": 6,
+      "spare": 0.05,
+      "strict": true,
+      "conflict_rate": 0.02,
+      "events": 20,
+      "impossible_events": 4,
+      "methods": {
+        "gap filling": {
+          "events_with_avoidable_misses": 4,
+          "avoidable_misses": 33,
+          "events_short": 6,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 7.3
+        },
+        "gap filling, hardest first": {
+          "events_with_avoidable_misses": 4,
+          "avoidable_misses": 31,
+          "events_short": 6,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 7.1
+        },
+        "full re-solve": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 4,
+          "mean_moved": 116.1,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 2.85
+        },
+        "repair": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 4,
+          "mean_moved": 1.55,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 5.45
+        }
+      }
+    },
+    {
+      "teams": 200,
+      "judges": 20,
+      "leaving": 6,
+      "spare": 0.05,
+      "strict": true,
+      "conflict_rate": 0,
+      "events": 20,
+      "impossible_events": 0,
+      "methods": {
+        "gap filling": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 5.4
+        },
+        "gap filling, hardest first": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 5.9
+        },
+        "full re-solve": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 115.8,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 1.25
+        },
+        "repair": {
+          "events_with_avoidable_misses": 0,
+          "avoidable_misses": 0,
+          "events_short": 0,
+          "mean_moved": 0,
+          "mean_poor_matches": 0,
+          "mean_busiest_minus_least_busy": 3.7
+        }
+      }
+    }
+  ]
+}

@@ -13,3 +13,10 @@ services:
     build: {context: ., target: tests}
     image: panelrepair-tests
     profiles: [tests]    # only runs when asked for
+
+  benchmark:
+    build: {context: ., target: tests}
+    image: panelrepair-tests
+    command: python -m benchmark.run
+    volumes: ["./results:/srv/results"]
+    profiles: [tests]
