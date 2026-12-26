@@ -1,10 +1,10 @@
 # PanelRepair
 
-When a hackathon judge drops out, PanelRepair will fix the judging plan while changing as few
+When a hackathon judge drops out, PanelRepair fixes the judging plan while changing as few
 assignments as possible.
 
-**Status: early development.** The assignment solver works. Repair after
-a dropout is next.
+**Status: early development.** Assignment and repair work as Python code.
+There is no web page yet.
 
 ## The problem
 
@@ -36,13 +36,13 @@ which the tests need; Docker avoids that.
 
 - [x] Project setup, tests and CI
 - [x] Assignment solver, checked against OR-Tools
-- [ ] Repair after a dropout, with reasons when it is impossible
-- [ ] Benchmark: simple greedy, full replanning and repair
+- [x] Repair after a dropout, with reasons when it is impossible
+- [ ] Benchmark: simple gap filling, full replanning and repair
 - [ ] Database, organizer approval and history
 - [ ] Web page with a before and after view
 - [ ] Live demo
 
-How the solver works: [docs/solver.md](docs/solver.md). Design choices:
+How it works: [the solver](docs/solver.md) and [repair](docs/repair.md). Design choices:
 [docs/decisions.md](docs/decisions.md).
 
 ## Author

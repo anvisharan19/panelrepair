@@ -33,3 +33,17 @@
 - **Alternative:** a fixed limit on the gap between the busiest and least busy judge.
 - **Why:** it shares work evenly while staying a flow problem. The 10 for expertise means a mismatch
   is worth it only when it moves a review to a judge with over 10 fewer reviews.
+
+## 7. Coverage first, then fewest changes, then quality
+- **Choice:** a repair never leaves out a review to avoid a change, and never makes an extra change
+  to improve expertise or workload.
+- **Alternative:** a trade-off, such as one change being worth three better matches.
+- **Why:** the order is easy to explain to an organizer during an event.
+- **Cost:** a poor match stays in the plan even when a better judge is free.
+
+## 8. Compare repair with simple gap filling too
+- **Choice:** the benchmark must include a method that keeps the plan and gives each open review to
+  any free judge.
+- **Why:** replanning from scratch is an easy opponent. In early simulated events with 200 teams and
+  20 judges, gap filling covered as many reviews as repair. Repair did better only in some small
+  events with strict expertise and no spare capacity.
