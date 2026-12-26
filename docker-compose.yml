@@ -1,6 +1,6 @@
 services:
   api:
-    build: .
+    build: {context: ., target: app}
     image: panelrepair
     ports: ["127.0.0.1:${PORT:-8200}:8000"]
     healthcheck:
@@ -8,3 +8,8 @@ services:
       interval: 3s
       timeout: 3s
       retries: 20
+
+  tests:
+    build: {context: ., target: tests}
+    image: panelrepair-tests
+    profiles: [tests]    # only runs when asked for
