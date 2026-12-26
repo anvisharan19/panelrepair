@@ -28,4 +28,5 @@ COPY --from=web /web/dist ./web/dist
 RUN useradd --system app
 USER app
 EXPOSE 8000
-CMD ["uvicorn", "panelrepair.api:app", "--host", "0.0.0.0", "--port", "8000"]
+# Hosts such as Render choose the port through PORT.
+CMD ["sh", "-c", "exec uvicorn panelrepair.api:app --host 0.0.0.0 --port ${PORT:-8000}"]

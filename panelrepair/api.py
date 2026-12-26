@@ -1,4 +1,5 @@
 import os
+import threading
 from collections.abc import Iterator
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -18,6 +19,13 @@ from panelrepair.model import Judge, Problem, Team
 
 # Limits keep one request from using the solver for too long.
 MAX_TEAMS, MAX_JUDGES = 300, 40
+MAX_BODY_BYTES = 2_000_000
+
+# Limits for the whole site, not per visitor: behind a proxy, a visitor's address can be faked.
+EVENTS_PER_HOUR = int(os.environ.get("EVENTS_PER_HOUR", "100"))
+PROPOSALS_PER_MINUTE = 20  # for each event
+solver_slots = threading.BoundedSemaphore(2)
+SOLVER_WAIT_SECONDS = 5
 
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]
 
@@ -64,7 +72,13 @@ class CompletedReview(Action, PairIn):
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    with ConnectionPool(os.environ["DATABASE_URL"], max_size=10, open=True) as pool:
+    # Hosted databases may close idle connections, so check each one before using it.
+    with ConnectionPool(
+        os.environ["DATABASE_URL"],
+        max_size=10,
+        open=True,
+        check=ConnectionPool.check_connection,
+    ) as pool:
         with pool.connection() as conn:
             store.create_tables(conn)
         app.state.pool = pool
@@ -82,6 +96,30 @@ def not_found(_: Request, error: store.NotFound) -> JSONResponse:
 @app.exception_handler(store.OutOfDate)
 def out_of_date(_: Request, error: store.OutOfDate) -> JSONResponse:
     return JSONResponse({"detail": str(error)}, status_code=409)
+
+
+@app.exception_handler(store.TooMany)
+def too_many(_: Request, error: store.TooMany) -> JSONResponse:
+    return JSONResponse({"detail": str(error)}, status_code=429)
+
+
+@app.middleware("http")
+async def protect(request: Request, call_next):
+    size = request.headers.get("content-length")
+    if size is None and "transfer-encoding" in request.headers:
+        return JSONResponse({"detail": "Send a Content-Length header"}, status_code=411)
+    if size and int(size) > MAX_BODY_BYTES:
+        return JSONResponse({"detail": "That is too much data"}, status_code=413)
+
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["Referrer-Policy"] = "no-referrer"
+    if request.url.path not in ("/docs", "/redoc"):  # these load their scripts from a CDN
+        response.headers["Content-Security-Policy"] = (
+            "default-src 'self'; font-src 'self' data:; img-src 'self' data:;"
+            " frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+        )
+    return response
 
 
 def connection(request: Request) -> Iterator[Connection]:
@@ -114,6 +152,11 @@ def health(conn: Database) -> dict[str, str]:
     return {"status": "ok"}
 
 
+@app.get("/api/settings")
+def settings() -> dict[str, bool]:
+    return {"public_demo": os.environ.get("PUBLIC_DEMO", "").lower() == "true"}
+
+
 @app.post("/api/events", status_code=201)
 def create_event(body: EventIn, conn: Database) -> dict:
     """The organizer key is shown only once. Every other request for this event needs it."""
@@ -127,6 +170,7 @@ def create_event(body: EventIn, conn: Database) -> dict:
         )
     except ValueError as error:
         raise HTTPException(422, str(error)) from error
+    store.limit_events(conn, EVENTS_PER_HOUR)
     event_id, key = store.create_event(conn, body.name, problem, body.done_by)
     return {"id": event_id, "organizer_key": key}
 
@@ -139,10 +183,15 @@ def get_event(event_id: EventId, conn: Database) -> dict:
 @app.post("/api/events/{event_id}/proposals", status_code=201)
 def propose(event_id: EventId, body: ProposalIn, conn: Database) -> dict:
     """Propose the first plan, or a repair when judges leave or come back."""
+    store.limit_proposals(conn, event_id, PROPOSALS_PER_MINUTE)
+    if not solver_slots.acquire(timeout=SOLVER_WAIT_SECONDS):
+        raise HTTPException(503, "Many plans are being worked out. Try again in a few seconds.")
     try:
         return store.propose(conn, event_id, set(body.leaving), set(body.coming_back), body.done_by)
     except ValueError as error:
         raise HTTPException(422, str(error)) from error
+    finally:
+        solver_slots.release()
 
 
 @app.get("/api/events/{event_id}/proposals")

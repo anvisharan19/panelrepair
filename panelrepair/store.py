@@ -28,6 +28,10 @@ class OutOfDate(Exception):
     """Someone else changed the event first, so this action no longer makes sense."""
 
 
+class TooMany(Exception):
+    pass
+
+
 def create_tables(conn: Connection) -> None:
     conn.execute("SELECT pg_advisory_xact_lock(7261)")  # one app copy at a time
     conn.execute(SCHEMA)
@@ -57,6 +61,24 @@ def create_event(conn: Connection, name: str, problem: Problem, done_by: str) ->
     details = {"teams": len(problem.teams), "judges": len(problem.judges)}
     _log(conn, event_id, done_by, "event created", details)
     return event_id, key
+
+
+def limit_events(conn: Connection, per_hour: int) -> None:
+    recent = conn.execute(
+        "SELECT count(*) FROM events WHERE created_at > now() - interval '1 hour'"
+    ).fetchone()[0]
+    if recent >= per_hour:
+        raise TooMany("Too many events were created in the last hour. Try again later.")
+
+
+def limit_proposals(conn: Connection, event_id: UUID, per_minute: int) -> None:
+    recent = conn.execute(
+        "SELECT count(*) FROM proposals"
+        " WHERE event_id = %s AND created_at > now() - interval '1 minute'",
+        (event_id,),
+    ).fetchone()[0]
+    if recent >= per_minute:
+        raise TooMany("Too many plans were worked out in the last minute. Wait a moment.")
 
 
 def key_is_valid(conn: Connection, event_id: UUID, key: str) -> bool:

@@ -8,6 +8,8 @@ CREATE TABLE IF NOT EXISTS events (
     created_at        timestamptz NOT NULL DEFAULT now()
 );
 
+CREATE INDEX IF NOT EXISTS events_by_time ON events (created_at);
+
 CREATE TABLE IF NOT EXISTS teams (
     event_id  uuid NOT NULL REFERENCES events,
     id        text NOT NULL,

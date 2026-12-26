@@ -5,6 +5,7 @@ import psycopg
 import pytest
 from fastapi.testclient import TestClient
 
+from panelrepair import api
 from panelrepair.api import app
 
 
@@ -18,6 +19,7 @@ def client():
     with psycopg.connect(f"{server}/postgres", autocommit=True) as admin:
         admin.execute(f"CREATE DATABASE {name}")
         os.environ["DATABASE_URL"] = f"{server}/{name}"
+        api.EVENTS_PER_HOUR = 10_000  # the tests create more events than a visitor would
         try:
             with TestClient(app) as test_client:
                 yield test_client

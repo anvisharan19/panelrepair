@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { request } from "./api.js";
 import { readEvent } from "./csv.js";
 import { count } from "./plan.js";
@@ -12,6 +12,15 @@ const KINDS = [
 
 export default function Start({ open, unknownEvent }) {
   const [saved] = useState(savedEvents);
+  const [publicDemo, setPublicDemo] = useState(false);
+
+  useEffect(() => {
+    request("/settings").then(
+      (settings) => setPublicDemo(settings.public_demo),
+      () => {}, // only decides whether to show a notice
+    );
+  }, []);
+
   return (
     <div className="start">
       <section>
@@ -20,6 +29,11 @@ export default function Start({ open, unknownEvent }) {
           Import your teams and judges. When someone leaves, PanelRepair finds the smallest fix, or
           shows why no full fix exists. Nothing changes until you approve it.
         </p>
+        {publicDemo && (
+          <p className="notice">
+            This is a public demo. Use made-up names, and do not rely on it for a real event.
+          </p>
+        )}
         {unknownEvent && (
           <p className="notice bad">This browser does not have access to that event. Open it below.</p>
         )}

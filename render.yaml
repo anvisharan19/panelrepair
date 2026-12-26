@@ -1,0 +1,12 @@
+# Lets Render set the app up from this repository. See docs/deploy.md.
+services:
+  - type: web
+    name: panelrepair
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        sync: false # asked for once, never stored here
+      - key: PUBLIC_DEMO
+        value: "true"

@@ -6,6 +6,8 @@ from concurrent.futures import ThreadPoolExecutor
 import psycopg
 import pytest
 
+from panelrepair import api
+
 EVENT = {
     "name": "Demo Hack",
     "teams": [{"id": "a", "domain": "ai"}, {"id": "b", "domain": "ai"}],
@@ -251,3 +253,40 @@ def test_unknown_judge_cannot_leave(event):
 )
 def test_bad_events_are_rejected(client, changes):
     assert client.post("/api/events", json={**EVENT, **changes}).status_code == 422
+
+
+def test_too_many_events_are_refused(client, monkeypatch):
+    monkeypatch.setattr(api, "EVENTS_PER_HOUR", 0)
+    assert client.post("/api/events", json=EVENT).status_code == 429
+
+
+def test_too_many_proposals_for_one_event_do_not_affect_another(client, event, monkeypatch):
+    other = Event(client)
+    monkeypatch.setattr(api, "PROPOSALS_PER_MINUTE", 1)
+    assert event.post("/proposals").status_code == 429
+    assert other.post("/proposals").status_code == 201
+
+
+def test_busy_solver_says_so_and_recovers(event, monkeypatch):
+    monkeypatch.setattr(api, "SOLVER_WAIT_SECONDS", 0.01)
+    with api.solver_slots, api.solver_slots:
+        assert event.post("/proposals").status_code == 503
+    for _ in range(3):  # a rejected request must give its slot back
+        assert event.post("/proposals", leaving=["nobody"]).status_code == 422
+    assert event.post("/proposals").status_code == 201
+
+
+def test_oversized_and_unsized_requests_are_refused(client):
+    assert client.post("/api/events", content=b"x" * 2_000_001).status_code == 413
+    assert client.post("/api/events", content=iter([b"{}"])).status_code == 411
+
+
+def test_pages_cannot_be_framed_or_run_foreign_scripts(client):
+    policy = client.get("/api/health").headers["content-security-policy"]
+    assert "default-src 'self'" in policy and "frame-ancestors 'none'" in policy
+
+
+def test_demo_notice_is_off_unless_asked_for(client, monkeypatch):
+    assert client.get("/api/settings").json() == {"public_demo": False}
+    monkeypatch.setenv("PUBLIC_DEMO", "true")
+    assert client.get("/api/settings").json() == {"public_demo": True}
