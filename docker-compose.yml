@@ -1,7 +1,22 @@
+x-database: &database
+  depends_on:
+    db: {condition: service_healthy}
+
 services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: panelrepair
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dev-only}
+    volumes: ["dbdata:/var/lib/postgresql/data"]
+    healthcheck: {test: "pg_isready -h 127.0.0.1 -U panelrepair", interval: 2s, retries: 30}
+
   api:
+    <<: *database
     build: {context: ., target: app}
     image: panelrepair
+    environment:
+      DATABASE_URL: postgresql://panelrepair:${POSTGRES_PASSWORD:-dev-only}@db:5432/panelrepair
     ports: ["127.0.0.1:${PORT:-8200}:8000"]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
@@ -10,13 +25,22 @@ services:
       retries: 20
 
   tests:
-    build: {context: ., target: tests}
-    image: panelrepair-tests
+    <<: *database
+    build: &tests
+      context: .
+      target: tests
+      args: {PYTHON_VERSION: "${PYTHON_VERSION:-3.12}"}
+    image: panelrepair-tests:py${PYTHON_VERSION:-3.12}
+    environment:
+      TEST_DATABASE_SERVER: postgresql://panelrepair:${POSTGRES_PASSWORD:-dev-only}@db:5432
     profiles: [tests]    # only runs when asked for
 
   benchmark:
-    build: {context: ., target: tests}
-    image: panelrepair-tests
+    build: *tests
+    image: panelrepair-tests:py${PYTHON_VERSION:-3.12}
     command: python -m benchmark.run
     volumes: ["./results:/srv/results"]
     profiles: [tests]
+
+volumes:
+  dbdata:
