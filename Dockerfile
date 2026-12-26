@@ -1,4 +1,12 @@
 ARG PYTHON_VERSION=3.12
+
+FROM node:24-alpine AS web
+WORKDIR /web
+COPY web/package*.json ./
+RUN npm ci --no-audit --no-fund
+COPY web ./
+RUN npm test && npm run build
+
 FROM python:${PYTHON_VERSION}-slim AS base
 WORKDIR /srv
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
@@ -16,6 +24,7 @@ CMD ["sh", "-c", "ruff check . && ruff format --check . && pytest"]
 
 FROM base AS app
 COPY panelrepair ./panelrepair
+COPY --from=web /web/dist ./web/dist
 RUN useradd --system app
 USER app
 EXPOSE 8000
