@@ -39,7 +39,7 @@ def tight_problem(seed: int) -> Problem:
     conflicts = frozenset(
         (team.id, judge.id) for team in teams for judge in judges if rng.random() < conflict_rate
     )
-    return Problem(teams, judges, conflicts, reviews)
+    return Problem(teams, judges, conflicts, reviews, strict_expertise=rng.random() < 0.3)
 
 
 def random_dropout(seed: int):

@@ -93,10 +93,9 @@ def make_problem(scenario: Scenario, rng: random.Random) -> Problem:
     conflicts: set[Pair] = set()
     for team in teams:
         for judge in judges:
-            outside_expertise = scenario.strict and team.domain not in judge.expertise
-            if rng.random() < scenario.conflict_rate or outside_expertise:
+            if rng.random() < scenario.conflict_rate:
                 conflicts.add((team.id, judge.id))
-    return Problem(teams, judges, frozenset(conflicts), REVIEWS)
+    return Problem(teams, judges, frozenset(conflicts), REVIEWS, scenario.strict)
 
 
 def measure(problem: Problem, current: Plan, unavailable: frozenset, plan: Plan) -> dict:

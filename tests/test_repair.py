@@ -27,6 +27,8 @@ def ortools_answer(problem, current, completed, unavailable, only_teams=None):
             pair = (team.id, judge.id)
             if judge.id in unavailable or pair in problem.conflicts or pair in completed:
                 continue
+            if problem.strict_expertise and team.domain not in judge.expertise:
+                continue
             cost = 0 if team.domain in judge.expertise else 10
             cost += 0 if pair in current.assignments else BIG
             solver.add_arc_with_capacity_and_unit_cost(t, len(teams) + j, 1, cost)
@@ -167,6 +169,17 @@ def test_separate_causes_are_reported_separately_in_plain_words():
         "c still needs 1 review, but only 0 can be given. "
         "Any available judge has a conflict or already reviews them.",
     ]
+
+
+def test_strict_expertise_is_never_broken_and_is_named_as_the_reason():
+    teams, judges = (Team("a", "ai"),), (Judge("web", frozenset({"web"}), 5),)
+    relaxed = Problem(teams, judges, reviews_per_team=1)
+    strict = Problem(teams, judges, reviews_per_team=1, strict_expertise=True)
+    nothing = Plan(frozenset())
+    assert repair(relaxed, nothing).added == {("a", "web")}
+    result = repair(strict, nothing)
+    assert not result.added
+    assert "lacks the expertise" in str(result.shortages[0])
 
 
 @pytest.mark.parametrize(

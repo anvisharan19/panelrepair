@@ -18,6 +18,7 @@ class Shortage:
     full_judges: tuple[str, ...]
     needed: int
     possible: int
+    strict_expertise: bool = False
 
     def __str__(self) -> str:
         reviews = "review" if self.needed == 1 else "reviews"
@@ -28,7 +29,10 @@ class Shortage:
             text += f"No room left: {_names(self.full_judges)}. Any other"
         else:
             text += "Any"
-        return text + " available judge has a conflict or already reviews them."
+        reasons = "has a conflict or already reviews them"
+        if self.strict_expertise:
+            reasons = "lacks the expertise, has a conflict or already reviews them"
+        return f"{text} available judge {reasons}."
 
 
 def find_shortages(work: OpenWork, assigned: frozenset[Pair]) -> tuple[Shortage, ...]:
@@ -73,6 +77,7 @@ def find_shortages(work: OpenWork, assigned: frozenset[Pair]) -> tuple[Shortage,
             full_judges=tuple(sorted(group_judges)),
             needed=sum(work.need(teams[team_id]) for team_id in group_teams),
             possible=sum(len(judges_of[team_id]) for team_id in group_teams),
+            strict_expertise=work.problem.strict_expertise,
         )
         for group_teams, group_judges in groups
     )

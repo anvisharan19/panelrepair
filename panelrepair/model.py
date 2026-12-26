@@ -29,6 +29,7 @@ class Problem:
     judges: tuple[Judge, ...]
     conflicts: frozenset[Pair] = frozenset()
     reviews_per_team: int = 3
+    strict_expertise: bool = False  # True: judges may only review domains they know
 
     def __post_init__(self) -> None:
         team_ids = {team.id for team in self.teams}
@@ -46,6 +47,8 @@ class Problem:
                 raise ValueError(f"Conflict names an unknown team or judge: {team_id}, {judge_id}")
 
     def allowed(self, team: Team, judge: Judge) -> bool:
+        if self.strict_expertise and team.domain not in judge.expertise:
+            return False
         return (team.id, judge.id) not in self.conflicts
 
 
